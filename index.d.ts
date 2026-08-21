@@ -67,6 +67,7 @@ declare module 'hackmyip' {
 
   interface BreachData {
     email: string;
+    status: string;
     breaches: number;
     services: string[];
     risk: RiskInfo;
@@ -127,7 +128,9 @@ declare module 'hackmyip' {
 
   interface BlacklistData {
     ip: string;
+    total_lists: number;
     total_checked: number;
+    unavailable_count: number;
     listed_count: number;
     clean: boolean;
     status: 'CLEAN' | 'WARNING' | 'BLACKLISTED';
@@ -143,6 +146,7 @@ declare module 'hackmyip' {
     server: string | null;
     content_type: string | null;
     powered_by: string | null;
+    note: string | null;
     error?: string;
     checked_at: string;
   }
