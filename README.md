@@ -223,12 +223,12 @@ Using the API or this client in your project? Add the badge so your users know w
 
 ## Why HackMyIP?
 
-- **50+ tools** in one place (vs 1-2 per competitor)
+- **50+ tools** in one place
 - **No signup, no API key** for anything
 - **Fast** — runs on Cloudflare's global edge network
 - **Privacy-first** — built to minimize data retention, runs on Cloudflare's edge with no persistent logging
 - **Multi-language** — English, 简体中文, 繁體中文
-- **Free** — no premium tier, no usage limits
+- **Free** — no premium tier; per-IP rate limits keep it fair (see the [API docs](https://hackmyip.com/api-docs))
 
 ## Alternatives
 

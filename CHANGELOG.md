@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - README: synced the tool count from "35 tools" to "50+ tools" to match the live site (llms.txt, /tools, and ai-plugin.json all report 50+)
+- README: removed two inaccurate "Why HackMyIP?" claims. "No usage limits" was wrong (the API is rate-limited per IP; the API docs now linked there give the limits), and "vs 1-2 per competitor" did not hold up (some alternatives offer many tests)
 
 ## [1.2.0] - 2026-06-30
 
