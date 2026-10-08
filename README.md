@@ -45,7 +45,7 @@ One place instead of juggling HaveIBeenPwned + DNSLeakTest + BrowserLeaks + What
 | IP Lookup | Your IP, location, ISP, and privacy grade | [Try it](https://hackmyip.com) |
 | Email Breach Checker | Check if your email was leaked in data breaches | [Try it](https://hackmyip.com/breach) |
 | Privacy Checkup | Full privacy audit with letter grade | [Try it](https://hackmyip.com/checkup) |
-| DNS Leak Test | Check if your DNS queries are leaking | [Try it](https://hackmyip.com/dns-leak) |
+| DNS Resolver Check | Check if your browser can reach the Cloudflare and Google DNS-over-HTTPS resolvers (not a full DNS leak test) | [Try it](https://hackmyip.com/dns-leak) |
 | WebRTC Leak Test | Check if WebRTC is exposing your real IP | [Try it](https://hackmyip.com/webrtc) |
 | Browser Fingerprint | See how unique and trackable your browser is | [Try it](https://hackmyip.com/fingerprint) |
 | Torrent Leak Test | Check if torrents expose your real IP | [Try it](https://hackmyip.com/torrent-leak) |
