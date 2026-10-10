@@ -209,6 +209,8 @@ console.log(bl.status);          // "CLEAN" | "WARNING" | "BLACKLISTED"
 
 Every method returns the `data` payload directly and throws an `Error` on failure. Full docs: [hackmyip.com/api](https://hackmyip.com/api)
 
+> `checkBreach()` throws `API request failed with status 503` when the breach database (XposedOrNot) is temporarily unreachable. Treat that as "unknown, try again later", never as "no breaches found".
+
 > The npm client covers the JSON API tools. Browser-based tools on the site (WebRTC/DNS leak tests, browser fingerprint, speed test) require a real browser and aren't part of the Node client.
 
 ### Badge

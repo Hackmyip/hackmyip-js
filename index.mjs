@@ -70,6 +70,8 @@ export async function lookup(ip) {
  * Check if an email address has been exposed in data breaches.
  * @param {string} email - The email address to check
  * @returns {Promise<Object>} Breach data including count, services, risk score
+ * @throws {Error} "API request failed with status 503" when the breach database is temporarily
+ *   unreachable. That means "unknown, try again later", never "no breaches found".
  */
 export async function checkBreach(email) {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('A valid email address is required');

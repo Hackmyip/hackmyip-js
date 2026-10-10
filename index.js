@@ -78,6 +78,8 @@ async function lookup(ip) {
  * Check if an email address has been exposed in data breaches.
  * @param {string} email - The email address to check
  * @returns {Promise<Object>} Breach data including count, services, risk score, and password exposure
+ * @throws {Error} "API request failed with status 503" when the breach database is temporarily
+ *   unreachable. That means "unknown, try again later", never "no breaches found".
  * @example
  * const data = await hackmyip.checkBreach("user@example.com");
  * console.log(data.breaches);   // 13
