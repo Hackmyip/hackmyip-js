@@ -7,7 +7,7 @@
 <h1 align="center">HackMyIP</h1>
 
 <p align="center">
-  <strong>50+ free privacy & network tools in one place. No signup. No API key.</strong>
+  <strong>48 free privacy & network tools in one place. No signup. No API key.</strong>
 </p>
 
 <p align="center">
@@ -33,9 +33,9 @@
 
 ## What is HackMyIP?
 
-[HackMyIP](https://hackmyip.com) is a free, all-in-one privacy toolkit with 50+ tools for checking your IP, testing for leaks, and analyzing your online privacy. Everything runs on Cloudflare's edge network. No signup, no API key, no tracking.
+[HackMyIP](https://hackmyip.com) is a free, all-in-one privacy toolkit with 48 tools (listed at [hackmyip.com/tools](https://hackmyip.com/tools)) for checking your IP, testing for WebRTC leaks, and analyzing your online privacy. Everything runs on Cloudflare's edge network. No signup, no API key.
 
-One place instead of juggling HaveIBeenPwned + DNSLeakTest + BrowserLeaks + WhatIsMyIP + ipleak.net.
+One place instead of juggling HaveIBeenPwned + BrowserLeaks + WhatIsMyIP.
 
 ## Tools
 
@@ -48,7 +48,7 @@ One place instead of juggling HaveIBeenPwned + DNSLeakTest + BrowserLeaks + What
 | DNS Resolver Check | Check if your browser can reach the Cloudflare and Google DNS-over-HTTPS resolvers (not a full DNS leak test) | [Try it](https://hackmyip.com/dns-leak) |
 | WebRTC Leak Test | Check if WebRTC is exposing your real IP | [Try it](https://hackmyip.com/webrtc) |
 | Browser Fingerprint | See how unique and trackable your browser is | [Try it](https://hackmyip.com/fingerprint) |
-| Torrent Leak Test | Check if torrents expose your real IP | [Try it](https://hackmyip.com/torrent-leak) |
+| Torrent IP Leak Checklist | See the IP and WebRTC address your browser exposes before you torrent (the page can't see your torrent client) | [Try it](https://hackmyip.com/torrent-leak) |
 | Proxy/VPN Detector | Detect if an IP is a proxy, VPN, or datacenter | [Try it](https://hackmyip.com/proxy) |
 | SSL/TLS Checker | Check a domain's SSL certificate and security | [Try it](https://hackmyip.com/ssl) |
 | Password Strength | Test how strong your password is | [Try it](https://hackmyip.com/password) |
@@ -210,8 +210,10 @@ console.log(bl.status);          // "CLEAN" | "WARNING" | "BLACKLISTED"
 Every method returns the `data` payload directly and throws an `Error` on failure. Full docs: [hackmyip.com/api](https://hackmyip.com/api)
 
 > `checkBreach()` throws `API request failed with status 503` when the breach database (XposedOrNot) is temporarily unreachable. Treat that as "unknown, try again later", never as "no breaches found".
+>
+> Each visitor IP gets 5 fresh (uncached) breach checks per hour; past that `checkBreach()` throws `Breach check limit reached for this hour (5 new addresses per hour). Please try again later.` (HTTP 429, `Retry-After: 3600`). A successful result is cached for up to 24 hours, and an answer served from that cache doesn't count toward the limit.
 
-> The npm client covers the JSON API tools. Browser-based tools on the site (WebRTC/DNS leak tests, browser fingerprint, speed test) require a real browser and aren't part of the Node client.
+> The npm client covers the JSON API tools. Browser-based tools on the site (WebRTC leak test, browser fingerprint, speed test) require a real browser and aren't part of the Node client.
 
 ### Badge
 
@@ -225,10 +227,10 @@ Using the API or this client in your project? Add the badge so your users know w
 
 ## Why HackMyIP?
 
-- **50+ tools** in one place
+- **48 tools** in one place
 - **No signup, no API key** for anything
 - **Fast** — runs on Cloudflare's global edge network
-- **Privacy-first** — built to minimize data retention, runs on Cloudflare's edge with no persistent logging
+- **Privacy** — most checks run in the browser, no IP or email logging; breach results are cached for 24 hours under a SHA-256 hash of the email (the address itself is never stored); page views are measured with Google Analytics
 - **Multi-language** — English, 简体中文, 繁體中文
 - **Free** — no premium tier; per-IP rate limits keep it fair (see the [API docs](https://hackmyip.com/api-docs))
 
@@ -236,7 +238,7 @@ Using the API or this client in your project? Add the badge so your users know w
 
 | Tool | Tools | Free | No Signup | Edge Speed | API |
 |------|-------|------|-----------|------------|-----|
-| **HackMyIP** | **50+** | **Yes** | **Yes** | **Yes (CF)** | **Yes** |
+| **HackMyIP** | **48** | **Yes** | **Yes** | **Yes (CF)** | **Yes** |
 | ipleak.net | 5 | Yes | Yes | No | No |
 | browserleaks.com | 8 | Yes | Yes | No | No |
 | whatismyipaddress.com | 3 | Yes | Yes | No | No |

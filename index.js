@@ -80,6 +80,8 @@ async function lookup(ip) {
  * @returns {Promise<Object>} Breach data including count, services, risk score, and password exposure
  * @throws {Error} "API request failed with status 503" when the breach database is temporarily
  *   unreachable. That means "unknown, try again later", never "no breaches found".
+ * @throws {Error} "Breach check limit reached for this hour (5 new addresses per hour). Please try
+ *   again later." (HTTP 429) after 5 fresh checks from one IP in an hour. Cached answers don't count.
  * @example
  * const data = await hackmyip.checkBreach("user@example.com");
  * console.log(data.breaches);   // 13
