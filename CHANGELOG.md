@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-16
+
+### Changed
+- README: new "Terms of use" section. The HackMyIP API is free for commercial use with a link back to hackmyip.com; lookups of other IPs use DB-IP Lite (CC BY 4.0), so credit "IP Geolocation by DB-IP" where you show them. Breach and blocklist data keep their providers' terms.
+- README: accurate tool descriptions from the live site (DNS resolver check, torrent checklist, "What can your ISP see?"), UTM-tagged links.
+
+### Added
+- Types: `source`, `attribution` and `db_version` on lookup and bulk answers, `source` on `getMyIP()` (the API returns them since 2026-12-16).
+
+Note: 1.2.0 was never published to npm; 1.3.0 is the first release with the CLI from 1.2.0.
+
 ### Changed
 - README: synced the tool count from "35 tools" to "50+ tools" to match the live site (llms.txt, /tools, and ai-plugin.json all report 50+)
 - README + JSDoc: documented that `checkBreach()` throws `API request failed with status 503` when the breach database is temporarily unreachable, and that this means "unknown", not "no breaches" (matches the 503 response in the live /openapi.json)

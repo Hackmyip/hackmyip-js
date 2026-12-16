@@ -225,6 +225,17 @@ Using the API or this client in your project? Add the badge so your users know w
 [![IP data by HackMyIP](https://hackmyip.com/badge.svg)](https://hackmyip.com/api)
 ```
 
+## Terms of use
+
+Free for commercial use: just link back to [hackmyip.com](https://hackmyip.com?utm_source=github&utm_medium=readme&utm_content=terms).
+
+- **Your own IP** (`getMyIP()`, `curl https://hackmyip.com`) comes from Cloudflare's data for your connection.
+- **Lookups of other IPs** (`lookup()`, `bulkLookup()`) use the DB-IP Lite database, licensed CC BY 4.0, so wherever you show those results, credit [IP Geolocation by DB-IP](https://db-ip.com) with that link. Each answer says where it came from in `source` (`cloudflare` or `db-ip-lite`) and lookups carry an `attribution` object.
+- **The hosting, proxy and mobile flags** are HackMyIP's estimate from the network (AS number and name), not a proxy database.
+- **Breach results** (XposedOrNot) and **blocklist results** pass on third-party data under those providers' own terms.
+
+Full terms: [hackmyip.com/terms](https://hackmyip.com/terms?utm_source=github&utm_medium=readme&utm_content=terms). This client library itself is MIT licensed.
+
 ## Why HackMyIP?
 
 - **48 tools** in one place

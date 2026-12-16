@@ -32,6 +32,14 @@ declare module 'hackmyip' {
     mobile?: boolean;
   }
 
+  /** Credit DB-IP wherever you show lookups of other IPs (CC BY 4.0). */
+  interface Attribution {
+    text: string;
+    url: string;
+    license: string;
+    license_url: string;
+  }
+
   interface IPData {
     ip: string;
     location: Location;
@@ -39,6 +47,8 @@ declare module 'hackmyip' {
     privacy: Privacy;
     is_eu: boolean;
     ipv6: boolean;
+    /** Where the data came from: your own IP is answered from Cloudflare's connection data. */
+    source?: 'cloudflare';
   }
 
   interface LookupData {
@@ -50,6 +60,11 @@ declare module 'hackmyip' {
       proxy?: boolean;
       mobile?: boolean;
     };
+    /** 'db-ip-lite' for lookups of other IPs. */
+    source?: 'db-ip-lite' | 'cloudflare';
+    attribution?: Attribution;
+    /** Month of the DB-IP Lite copy that answered, e.g. '2026-12'. */
+    db_version?: string | null;
   }
 
   interface RiskInfo {
@@ -165,6 +180,9 @@ declare module 'hackmyip' {
   interface BulkLookupData {
     total: number;
     results: BulkLookupEntry[];
+    source?: 'db-ip-lite';
+    attribution?: Attribution;
+    db_version?: string | null;
   }
 
   export function getMyIP(): Promise<IPData>;
