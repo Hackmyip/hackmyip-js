@@ -3,7 +3,8 @@
  * Free IP lookup, geolocation, breach checking, DNS, WHOIS, and privacy scoring.
  * https://hackmyip.com
  *
- * No API key required. Free for non-commercial use.
+ * No API key required. The API is free for commercial use with a link back to hackmyip.com;
+ * credit "IP Geolocation by DB-IP" (CC BY 4.0) when you show lookups of other IPs: https://hackmyip.com/terms
  */
 
 const BASE_URL = 'https://hackmyip.com/api';
