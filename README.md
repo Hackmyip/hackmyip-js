@@ -7,7 +7,7 @@
 <h1 align="center">HackMyIP</h1>
 
 <p align="center">
-  <strong>50+ free privacy & network tools in one place. No signup. No API key.</strong>
+  <strong>47 free privacy & network tools in one place. No signup. No API key.</strong>
 </p>
 
 <p align="center">
@@ -33,9 +33,9 @@
 
 ## What is HackMyIP?
 
-[HackMyIP](https://hackmyip.com?utm_source=github&utm_medium=readme&utm_content=what-is-hackmyip) is a free, all-in-one privacy toolkit with 50+ tools for checking your IP, testing for leaks, and analyzing your online privacy. Everything runs on Cloudflare's edge network. No signup, no API key, no tracking.
+[HackMyIP](https://hackmyip.com?utm_source=github&utm_medium=readme&utm_content=what-is-hackmyip) is a free, all-in-one privacy toolkit with 47 tools (listed at [hackmyip.com/tools](https://hackmyip.com/tools?utm_source=github&utm_medium=readme&utm_content=what-is-hackmyip)) for checking your IP, testing for WebRTC leaks, and analyzing your online privacy. Everything runs on Cloudflare's edge network. No signup, no API key.
 
-One place instead of juggling HaveIBeenPwned + DNSLeakTest + BrowserLeaks + WhatIsMyIP + ipleak.net.
+One place instead of juggling BrowserLeaks + WhatIsMyIP.
 
 ## Tools
 
@@ -43,14 +43,13 @@ One place instead of juggling HaveIBeenPwned + DNSLeakTest + BrowserLeaks + What
 | Tool | Description | Link |
 |------|-------------|------|
 | IP Lookup | Your IP, location, ISP, and privacy grade | [Try it](https://hackmyip.com?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
-| Email Breach Checker | Check if your email was leaked in data breaches | [Try it](https://hackmyip.com/breach?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
 | Privacy Checkup | Full privacy audit with letter grade | [Try it](https://hackmyip.com/checkup?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
-| DNS Leak Test | Check if your DNS queries are leaking | [Try it](https://hackmyip.com/dns-leak?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
+| DNS Resolver Check | Check if your browser can reach the Cloudflare and Google DNS-over-HTTPS resolvers (not a full DNS leak test) | [Try it](https://hackmyip.com/dns-leak?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
 | WebRTC Leak Test | Check if WebRTC is exposing your real IP | [Try it](https://hackmyip.com/webrtc?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
 | Browser Fingerprint | See how unique and trackable your browser is | [Try it](https://hackmyip.com/fingerprint?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
-| Torrent Leak Test | Check if torrents expose your real IP | [Try it](https://hackmyip.com/torrent-leak?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
+| Torrent IP Leak Checklist | See the IP and WebRTC address your browser exposes before you torrent (the page can't see your torrent client) | [Try it](https://hackmyip.com/torrent-leak?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
 | Proxy/VPN Detector | Detect if an IP is a proxy, VPN, or datacenter | [Try it](https://hackmyip.com/proxy?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
-| SSL/TLS Checker | Check a domain's SSL certificate and security | [Try it](https://hackmyip.com/ssl?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
+| What Can Your ISP See? | TLS version, Encrypted Client Hello and HTTP version of your own connection | [Try it](https://hackmyip.com/ssl?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
 | Password Strength | Test how strong your password is | [Try it](https://hackmyip.com/password?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
 | Password Generator | Generate secure passwords | [Try it](https://hackmyip.com/generate?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
 | IP Blacklist Check | Check if an IP is on any blacklists | [Try it](https://hackmyip.com/blacklist?utm_source=github&utm_medium=readme&utm_content=privacy-security) |
@@ -162,11 +161,6 @@ console.log(me.privacy.grade);   // "A"
 const data = await hackmyip.lookup("8.8.8.8");
 console.log(data.location.city); // "Ashburn"
 
-// Check email breaches
-const breach = await hackmyip.checkBreach("user@example.com");
-console.log(breach.breaches);    // 13
-console.log(breach.risk.level);  // "high"
-
 // DNS records for a domain
 const dns = await hackmyip.dnsLookup("github.com", "MX");
 console.log(dns.records);         // [{ name, type, TTL, data }, ...]
@@ -199,7 +193,6 @@ console.log(bl.status);          // "CLEAN" | "WARNING" | "BLACKLISTED"
 | `getMyIP()` | `GET /api/ip` | Your IP + geolocation + privacy score |
 | `lookup(ip)` | `GET /api/lookup` | Geolocation + network for any IP |
 | `getPrivacyScore()` | `GET /api/score` | IP cleanliness + VPN/datacenter detection |
-| `checkBreach(email)` | `GET /api/breach` | Email breach check + password exposure |
 | `dnsLookup(domain, type?)` | `GET /api/dns` | DNS records (A, AAAA, MX, NS, TXT, …) |
 | `whois(domain)` | `GET /api/whois` | WHOIS / RDAP registration data |
 | `reverseDns(ip)` | `GET /api/rdns` | Reverse DNS (PTR) hostname |
@@ -209,7 +202,7 @@ console.log(bl.status);          // "CLEAN" | "WARNING" | "BLACKLISTED"
 
 Every method returns the `data` payload directly and throws an `Error` on failure. Full docs: [hackmyip.com/api](https://hackmyip.com/api?utm_source=github&utm_medium=readme&utm_content=methods)
 
-> The npm client covers the JSON API tools. Browser-based tools on the site (WebRTC/DNS leak tests, browser fingerprint, speed test) require a real browser and aren't part of the Node client.
+> The npm client covers the JSON API tools. Browser-based tools on the site (WebRTC leak test, browser fingerprint, speed test) require a real browser and aren't part of the Node client.
 
 ### Badge
 
@@ -221,20 +214,31 @@ Using the API or this client in your project? Add the badge so your users know w
 [![IP data by HackMyIP](https://hackmyip.com/badge.svg)](https://hackmyip.com/api)
 ```
 
+## Terms of use
+
+Free for commercial use: just link back to [hackmyip.com](https://hackmyip.com?utm_source=github&utm_medium=readme&utm_content=terms).
+
+- **Your own IP** (`getMyIP()`, `curl https://hackmyip.com`) comes from Cloudflare's data for your connection.
+- **Lookups of other IPs** (`lookup()`, `bulkLookup()`) use the DB-IP Lite database, licensed CC BY 4.0, so wherever you show those results, credit [IP Geolocation by DB-IP](https://db-ip.com) with that link. Each answer says where it came from in `source` (`cloudflare` or `db-ip-lite`) and lookups carry an `attribution` object.
+- **The hosting, proxy and mobile flags** are HackMyIP's estimate from the network (AS number and name), not a proxy database.
+- **Blocklist results** pass on third-party data under those providers' own terms.
+
+Full terms: [hackmyip.com/terms](https://hackmyip.com/terms?utm_source=github&utm_medium=readme&utm_content=terms). This client library itself is MIT licensed.
+
 ## Why HackMyIP?
 
-- **50+ tools** in one place (vs 1-2 per competitor)
+- **47 tools** in one place
 - **No signup, no API key** for anything
 - **Fast** — runs on Cloudflare's global edge network
-- **Privacy-first** — built to minimize data retention, runs on Cloudflare's edge with no persistent logging
+- **Privacy** — most checks run in the browser, no IP or email logging; page views are measured with Google Analytics
 - **Multi-language** — English, 简体中文, 繁體中文
-- **Free** — no premium tier, no usage limits
+- **Free** — no premium tier; per-IP rate limits keep it fair (see the [API docs](https://hackmyip.com/api-docs))
 
 ## Alternatives
 
 | Tool | Tools | Free | No Signup | Edge Speed | API |
 |------|-------|------|-----------|------------|-----|
-| **HackMyIP** | **50+** | **Yes** | **Yes** | **Yes (CF)** | **Yes** |
+| **HackMyIP** | **47** | **Yes** | **Yes** | **Yes (CF)** | **Yes** |
 | ipleak.net | 5 | Yes | Yes | No | No |
 | browserleaks.com | 8 | Yes | Yes | No | No |
 | whatismyipaddress.com | 3 | Yes | Yes | No | No |

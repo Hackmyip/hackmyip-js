@@ -32,6 +32,14 @@ declare module 'hackmyip' {
     mobile?: boolean;
   }
 
+  /** Credit DB-IP wherever you show lookups of other IPs (CC BY 4.0). */
+  interface Attribution {
+    text: string;
+    url: string;
+    license: string;
+    license_url: string;
+  }
+
   interface IPData {
     ip: string;
     location: Location;
@@ -39,6 +47,8 @@ declare module 'hackmyip' {
     privacy: Privacy;
     is_eu: boolean;
     ipv6: boolean;
+    /** Where the data came from: your own IP is answered from Cloudflare's connection data. */
+    source?: 'cloudflare';
   }
 
   interface LookupData {
@@ -50,27 +60,11 @@ declare module 'hackmyip' {
       proxy?: boolean;
       mobile?: boolean;
     };
-  }
-
-  interface RiskInfo {
-    score: number;
-    level: 'none' | 'low' | 'medium' | 'high' | 'critical';
-  }
-
-  interface PasswordExposure {
-    plain_text: number;
-    weak_hash: number;
-    strong_hash: number;
-    unknown: number;
-    total: number;
-  }
-
-  interface BreachData {
-    email: string;
-    breaches: number;
-    services: string[];
-    risk: RiskInfo;
-    passwords: PasswordExposure | null;
+    /** 'db-ip-lite' for lookups of other IPs. */
+    source?: 'db-ip-lite' | 'cloudflare';
+    attribution?: Attribution;
+    /** Month of the DB-IP Lite copy that answered, e.g. '2026-12'. */
+    db_version?: string | null;
   }
 
   interface ScoreData {
@@ -127,7 +121,9 @@ declare module 'hackmyip' {
 
   interface BlacklistData {
     ip: string;
+    total_lists: number;
     total_checked: number;
+    unavailable_count: number;
     listed_count: number;
     clean: boolean;
     status: 'CLEAN' | 'WARNING' | 'BLACKLISTED';
@@ -143,6 +139,7 @@ declare module 'hackmyip' {
     server: string | null;
     content_type: string | null;
     powered_by: string | null;
+    note: string | null;
     error?: string;
     checked_at: string;
   }
@@ -161,11 +158,13 @@ declare module 'hackmyip' {
   interface BulkLookupData {
     total: number;
     results: BulkLookupEntry[];
+    source?: 'db-ip-lite';
+    attribution?: Attribution;
+    db_version?: string | null;
   }
 
   export function getMyIP(): Promise<IPData>;
   export function lookup(ip: string): Promise<LookupData>;
-  export function checkBreach(email: string): Promise<BreachData>;
   export function getPrivacyScore(): Promise<ScoreData>;
   export function dnsLookup(domain: string, type?: DnsRecordType): Promise<DnsData>;
   export function whois(domain: string): Promise<WhoisData>;
@@ -177,7 +176,6 @@ declare module 'hackmyip' {
   const hackmyip: {
     getMyIP: typeof getMyIP;
     lookup: typeof lookup;
-    checkBreach: typeof checkBreach;
     getPrivacyScore: typeof getPrivacyScore;
     dnsLookup: typeof dnsLookup;
     whois: typeof whois;

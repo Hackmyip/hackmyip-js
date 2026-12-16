@@ -1,9 +1,10 @@
 /**
  * HackMyIP API Client
- * Free IP lookup, geolocation, breach checking, DNS, WHOIS, and privacy scoring.
+ * Free IP lookup, geolocation, DNS, WHOIS, and privacy scoring.
  * https://hackmyip.com
  *
- * No API key required. Free for non-commercial use.
+ * No API key required. The API is free for commercial use with a link back to hackmyip.com;
+ * credit "IP Geolocation by DB-IP" (CC BY 4.0) when you show lookups of other IPs: https://hackmyip.com/terms
  */
 
 const BASE_URL = 'https://hackmyip.com/api';
@@ -72,20 +73,6 @@ async function getMyIP() {
 async function lookup(ip) {
   if (!ip || !IP_RE.test(ip)) throw new Error('A valid IP address is required');
   return request('/lookup', { ip });
-}
-
-/**
- * Check if an email address has been exposed in data breaches.
- * @param {string} email - The email address to check
- * @returns {Promise<Object>} Breach data including count, services, risk score, and password exposure
- * @example
- * const data = await hackmyip.checkBreach("user@example.com");
- * console.log(data.breaches);   // 13
- * console.log(data.risk.level); // "high"
- */
-async function checkBreach(email) {
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('A valid email address is required');
-  return request('/breach', { email });
 }
 
 /**
@@ -188,7 +175,6 @@ async function bulkLookup(ips) {
 module.exports = {
   getMyIP,
   lookup,
-  checkBreach,
   getPrivacyScore,
   dnsLookup,
   whois,

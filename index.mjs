@@ -1,9 +1,10 @@
 /**
  * HackMyIP API Client (ESM)
- * Free IP lookup, geolocation, breach checking, DNS, WHOIS, and privacy scoring.
+ * Free IP lookup, geolocation, DNS, WHOIS, and privacy scoring.
  * https://hackmyip.com
  *
- * No API key required. Free for non-commercial use.
+ * No API key required. The API is free for commercial use with a link back to hackmyip.com;
+ * credit "IP Geolocation by DB-IP" (CC BY 4.0) when you show lookups of other IPs: https://hackmyip.com/terms
  */
 
 const BASE_URL = 'https://hackmyip.com/api';
@@ -64,16 +65,6 @@ export async function getMyIP() {
 export async function lookup(ip) {
   if (!ip || !IP_RE.test(ip)) throw new Error('A valid IP address is required');
   return request('/lookup', { ip });
-}
-
-/**
- * Check if an email address has been exposed in data breaches.
- * @param {string} email - The email address to check
- * @returns {Promise<Object>} Breach data including count, services, risk score
- */
-export async function checkBreach(email) {
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('A valid email address is required');
-  return request('/breach', { email });
 }
 
 /**
@@ -150,7 +141,6 @@ export async function bulkLookup(ips) {
 export default {
   getMyIP,
   lookup,
-  checkBreach,
   getPrivacyScore,
   dnsLookup,
   whois,
