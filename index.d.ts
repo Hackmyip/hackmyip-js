@@ -67,28 +67,6 @@ declare module 'hackmyip' {
     db_version?: string | null;
   }
 
-  interface RiskInfo {
-    score: number;
-    level: 'none' | 'low' | 'medium' | 'high' | 'critical';
-  }
-
-  interface PasswordExposure {
-    plain_text: number;
-    weak_hash: number;
-    strong_hash: number;
-    unknown: number;
-    total: number;
-  }
-
-  interface BreachData {
-    email: string;
-    status: string;
-    breaches: number;
-    services: string[];
-    risk: RiskInfo;
-    passwords: PasswordExposure | null;
-  }
-
   interface ScoreData {
     ip: string;
     location: { city: string; country: string; timezone: string };
@@ -187,7 +165,6 @@ declare module 'hackmyip' {
 
   export function getMyIP(): Promise<IPData>;
   export function lookup(ip: string): Promise<LookupData>;
-  export function checkBreach(email: string): Promise<BreachData>;
   export function getPrivacyScore(): Promise<ScoreData>;
   export function dnsLookup(domain: string, type?: DnsRecordType): Promise<DnsData>;
   export function whois(domain: string): Promise<WhoisData>;
@@ -199,7 +176,6 @@ declare module 'hackmyip' {
   const hackmyip: {
     getMyIP: typeof getMyIP;
     lookup: typeof lookup;
-    checkBreach: typeof checkBreach;
     getPrivacyScore: typeof getPrivacyScore;
     dnsLookup: typeof dnsLookup;
     whois: typeof whois;

@@ -46,12 +46,6 @@ test('getPrivacyScore hits /api/score', async () => {
   assert.match(calls[0].url, /\/api\/score$/);
 });
 
-test('checkBreach encodes email', async () => {
-  const calls = mockFetch(() => ok({ breaches: 0 }));
-  await client.checkBreach('user@example.com');
-  assert.match(calls[0].url, /\/api\/breach\?email=user%40example\.com$/);
-});
-
 test('dnsLookup passes domain and type', async () => {
   const calls = mockFetch(() => ok({ records: [] }));
   await client.dnsLookup('example.com', 'MX');
@@ -101,6 +95,14 @@ test('bulkLookup POSTs a JSON body', async () => {
   assert.deepEqual(JSON.parse(opts.body), { ips: ['8.8.8.8', '1.1.1.1'] });
 });
 
+test('checkBreach was removed in 2.0.0 (CommonJS and ESM)', async () => {
+  assert.equal(client.checkBreach, undefined);
+  const esm = await import('../index.mjs');
+  assert.equal(esm.checkBreach, undefined);
+  assert.equal(esm.default.checkBreach, undefined);
+  assert.deepEqual(Object.keys(esm.default).sort(), Object.keys(client).sort());
+});
+
 // ---- validation guards: throw without touching the network ----
 
 test('lookup rejects empty input', async () => {
@@ -108,10 +110,6 @@ test('lookup rejects empty input', async () => {
   mockFetch(() => { called = true; return ok({}); });
   await assert.rejects(() => client.lookup(''), /valid IP/);
   assert.equal(called, false);
-});
-
-test('checkBreach rejects malformed email', async () => {
-  await assert.rejects(() => client.checkBreach('not-an-email'), /valid email/);
 });
 
 test('dnsLookup rejects empty domain', async () => {

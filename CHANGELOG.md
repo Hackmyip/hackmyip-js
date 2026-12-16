@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-16
+
+### Removed (breaking)
+- `checkBreach(email)` and its types (`BreachData`, `RiskInfo`, `PasswordExposure`), removed on 2026-12-16: the terms of the upstream breach data source do not allow it for us. hackmyip.com retires its email breach check and `GET /api/breach` with it, so `checkBreach()` in 1.x stops working too. There is no replacement in this client; every other method is unchanged.
+- README: the Email Breach Checker row, the `checkBreach()` example, method row and error notes, the breach line in "Terms of use" and the breach cache line in "Why HackMyIP?". The site's tool count goes from 48 to 47 (its /tools page lists 48 tools, the breach check among them).
+- package.json: the `breach` and `email-breach` keywords; the description no longer mentions breach checking.
+
+Note: 1.3.0 was never published to npm (npm has only 1.1.0); 2.0.0 is the first release with the 1.2.0 and 1.3.0 changes below.
+
 ## [1.3.0] - 2026-12-16
 
 ### Changed
