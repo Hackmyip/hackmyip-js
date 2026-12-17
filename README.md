@@ -196,7 +196,7 @@ console.log(bl.status);          // "CLEAN" | "WARNING" | "BLACKLISTED"
 | `dnsLookup(domain, type?)` | `GET /api/dns` | DNS records (A, AAAA, MX, NS, TXT, …) |
 | `whois(domain)` | `GET /api/whois` | WHOIS / RDAP registration data |
 | `reverseDns(ip)` | `GET /api/rdns` | Reverse DNS (PTR) hostname |
-| `checkBlacklist(ip)` | `GET /api/blacklist` | DNSBL reputation across 12 blocklists |
+| `checkBlacklist(ip)` | `GET /api/blacklist` | DNSBL reputation across 7 blocklists |
 | `checkSite(url)` | `GET /api/down` | Is a site up or down + response time |
 | `bulkLookup(ips)` | `POST /api/bulk` | Look up up to 50 IPs at once |
 
